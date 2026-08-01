@@ -1,0 +1,91 @@
+def get_positive_float(prompt):
+    """Keep asking until the user enters a valid positive number."""
+    while True:
+        try:
+            value = float(input(prompt))
+            if value <= 0:
+                print("Please enter a number greater than 0.")
+                continue
+            return value
+        except ValueError:
+            print("That doesn't look like a valid number. Try again.")
+ 
+ 
+def get_measurement_system():
+    """Ask the user whether they want to use metric or imperial units."""
+    while True:
+        choice = input("Choose units - (M)etric [kg/cm] or (I)mperial [lb/in]: ").strip().lower()
+        if choice in ("m", "metric"):
+            return "metric"
+        if choice in ("i", "imperial"):
+            return "imperial"
+        print("Please type 'M' for metric or 'I' for imperial.")
+ 
+ 
+def calculate_bmi(weight, height, system):
+    """Calculate BMI given weight/height in either metric or imperial units."""
+    if system == "metric":
+        # weight in kg, height in cm -> convert cm to m
+        height_m = height / 100
+        bmi = weight / (height_m ** 2)
+    else:
+        # weight in lb, height in inches
+        bmi = (weight / (height ** 2)) * 703
+    return bmi
+ 
+ 
+def classify_bmi(bmi):
+    """Return the standard WHO health category for a given BMI value."""
+    if bmi < 18.5:
+        return "Underweight"
+    elif bmi < 25:
+        return "Normal weight"
+    elif bmi < 30:
+        return "Overweight"
+    else:
+        return "Obese"
+ 
+ 
+def print_result(bmi, category):
+    print("\n" + "=" * 36)
+    print(f"  Your BMI:      {bmi:.1f}")
+    print(f"  Category:      {category}")
+    print("=" * 36)
+    print("\nBMI Category Reference (WHO):")
+    print("  Underweight:      < 18.5")
+    print("  Normal weight:    18.5 - 24.9")
+    print("  Overweight:       25.0 - 29.9")
+    print("  Obese:            30.0 and above")
+ 
+ 
+def main():
+    print("=" * 36)
+    print("      BMI CALCULATOR")
+    print("=" * 36)
+ 
+    system = get_measurement_system()
+ 
+    if system == "metric":
+        weight = get_positive_float("Enter your weight in kilograms (kg): ")
+        height = get_positive_float("Enter your height in centimeters (cm): ")
+    else:
+        weight = get_positive_float("Enter your weight in pounds (lb): ")
+        height = get_positive_float("Enter your height in inches (in): ")
+ 
+    bmi = calculate_bmi(weight, height, system)
+    category = classify_bmi(bmi)
+    print_result(bmi, category)
+ 
+    print("\nNote: BMI is a general screening tool and does not account for")
+    print("factors like muscle mass, bone density, or body composition.")
+    print("Consult a healthcare professional for personalized advice.\n")
+ 
+ 
+if __name__ == "__main__":
+    while True:
+        main()
+        again = input("Calculate another BMI? (y/n): ").strip().lower()
+        if again != "y":
+            print("Goodbye!")
+            break
+ 
